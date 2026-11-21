@@ -15,7 +15,7 @@ frontend/dist/
 backend/.env
 
 # Certificates (sensitive)
-backend/certs/
+# backend/certs/
 
 # Logs
 npm-debug.log*

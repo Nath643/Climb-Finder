@@ -10,10 +10,16 @@ const cors = require('cors');
 dotenv.config();
 
 const app = express();
-const PORT = 3000;
+app.set('trust proxy', 1);
+
+const PORT = process.env.PORT || 3000;
 
 app.use(cors({
-  origin: ["http://localhost:5500", "http://127.0.0.1:5500"], 
+  origin: [
+    "http://localhost:5500", 
+    "http://127.0.0.1:5500",
+    "https://climb-finder-frontend.vercel.app/"     
+  ], 
   credentials: true
 }));
 
@@ -52,8 +58,9 @@ app.use(session({
   store: sessionStore,
   cookie: {
     httpOnly: true,     // prevents JS access (XSS protection)
-    secure: false,      
-    sameSite: "lax"     
+    secure: true,      
+    sameSite: "none", // allows cross-site cookies
+    maxAge: 1000 * 60 * 60 * 24 // 1 day
   }
 }));
 
