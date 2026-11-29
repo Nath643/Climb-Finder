@@ -7,7 +7,7 @@ document.querySelector(".login-form").addEventListener("submit", async (e) => {
     password: form.password.value
   };
 
-  const res = await fetch("http://localhost:3000/login", {
+  const res = await fetch("https://climb-finder.onrender.com/login", {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
