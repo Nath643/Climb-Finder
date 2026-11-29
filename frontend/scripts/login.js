@@ -27,6 +27,34 @@ document.querySelector(".login-form").addEventListener("submit", async (e) => {
 
 
 
+document.querySelector(".registration-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const form = e.target;
+  const data = {
+    username: form.username.value,
+    password: form.password.value
+  };
+
+  const res = await fetch("https://climb-finder.onrender.com/register", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    credentials: "include", 
+    body: JSON.stringify(data)
+  });
+
+  const result = await res.json();
+
+  if (result.success) {
+    window.location.href = "/frontend/homepage.html";
+  } else {
+    alert(result.error || "Login failed");
+  }
+});
+
+
 // CHECK CORS AND FILE PATH STUFF ^ ABSOLUTE PATH - GET IT WORKING - LOG THE SESSION NUMBER TO SEE IF WORKING. 
 
 // this should really be in a data file. ^
