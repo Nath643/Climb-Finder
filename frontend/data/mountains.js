@@ -13,7 +13,7 @@ export function getMountain(mountain_id) {
 export let mountains = [];
 
 export async function loadMountainsFetch() {
-  const response = await fetch('http://localhost:3000/api/mountains', {credentials: 'include'});
+  const response = await fetch('https://climb-finder.onrender.com/api/mountains', {credentials: 'include'});
 
   if (!response.ok) {
     throw new Error(`Request failed: ${response.status}`);
