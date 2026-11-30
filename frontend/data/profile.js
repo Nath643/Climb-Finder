@@ -18,3 +18,13 @@ export async function updateProfile(profile) {
     body: JSON.stringify(profile)
   });
 }
+
+export async function logOut() {
+  const response = await fetch('https://climb-finder.onrender.com/logout', {
+    method: 'POST',
+    credentials: 'include',
+    headers: {
+      'content-type': 'application/json'
+    }
+  });
+}

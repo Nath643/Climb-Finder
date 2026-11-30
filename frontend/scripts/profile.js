@@ -1,4 +1,4 @@
-import { profile, loadProfileFetch, updateProfile } from "../data/profile.js";
+import { profile, loadProfileFetch, updateProfile, logOut } from "../data/profile.js";
 
 document.querySelector('.hamburger-menu-button').addEventListener('click', () => {
   showItems('.pages');
@@ -77,8 +77,8 @@ async function renderProfilePage() {
     </div>
 
     <div class="js-logout">
-      <form action="/logout" method="POST">
-        <button type="submit" class="js-logout-button">Log out</a>
+      <form class="js-logout-form">
+        <button type="submit" class="js-logout-button">Log out</button>
       </form>
     </div>
   `;
@@ -267,5 +267,12 @@ async function renderProfilePage() {
     profile.fitness = 'athlete';
     await updateProfile(profile);
     await renderProfilePage();
+  });
+
+  let logoutForm = document.querySelector('.js-logout-form');
+  logoutForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    await logOut();
+    window.location.href = "/homepage.html";
   });
 }
