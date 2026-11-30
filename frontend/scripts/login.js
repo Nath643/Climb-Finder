@@ -19,7 +19,7 @@ document.querySelector(".login-form").addEventListener("submit", async (e) => {
   const result = await res.json();
 
   if (result.success) {
-    window.location.href = "/frontend/homepage.html";
+    window.location.href = "/homepage.html";
   } else {
     alert(result.error || "Login failed");
   }
