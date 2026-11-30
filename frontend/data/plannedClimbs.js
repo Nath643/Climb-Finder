@@ -1,5 +1,5 @@
 export async function addPlannedClimb(mountain, date) {
-  const response = await fetch('http://localhost:3000/api/plannedClimb', {
+  const response = await fetch('https://climb-finder.onrender.com/api/plannedClimb', {
     method: 'POST',
     credentials: 'include',
     headers: {
@@ -13,7 +13,7 @@ export async function addPlannedClimb(mountain, date) {
 }
 
 export async function deleteplannedClimb(plannedClimb) {
-  const response = await fetch('http://localhost:3000/api/plannedClimb', {
+  const response = await fetch('https://climb-finder.onrender.com/api/plannedClimb', {
     method: 'DELETE',
     credentials: 'include',
     headers: {
@@ -26,7 +26,7 @@ export async function deleteplannedClimb(plannedClimb) {
 export let plannedClimbs = [];
 
 export async function loadPlannedClimbsFetch() {
-  const response = await fetch('http://localhost:3000/api/plannedClimbs', {credentials: 'include'});
+  const response = await fetch('https://climb-finder.onrender.com/api/plannedClimbs', {credentials: 'include'});
   const data = await response.json();
   // mutate the existing array
   plannedClimbs.splice(0, plannedClimbs.length, ...data);

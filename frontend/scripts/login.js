@@ -25,8 +25,6 @@ document.querySelector(".login-form").addEventListener("submit", async (e) => {
   }
 });
 
-
-
 document.querySelector(".registration-form").addEventListener("submit", async (e) => {
   e.preventDefault();
 
